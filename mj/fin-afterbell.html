@@ -1,29 +1,16 @@
-<!--
-  ============================================================================
-  AFTER THE BELL — fin de scénario (version « Contemporain », fond opaque)
-  ----------------------------------------------------------------------------
-  Fichier de référence pour l'intégration sur Forumactif.
-  Tout est préfixé « fv- » pour ne pas entrer en conflit avec le CSS du forum.
-  Bloc 680 x 920 px, à servir tel quel dans une iframe.
--->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Bell — fin de scénario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
-<title>After the Bell — fin de scénario</title>
 <style>
-html, body { margin: 0; padding: 0; background: #fbfaf7; }
- :
-    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
-  ============================================================================
--->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+/* ---------- Page : exactement la taille de l'iframe, rien ne dépasse ---------- */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fbfaf7; }
 
-<style>
 /* ---------- Jetons ---------- */
 .fv {
   --fv-encre: #121726;          /* texte principal, boutons, médaillons pleins */
@@ -55,9 +42,9 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 /* ---------- Bloc ---------- */
 .fv, .fv *, .fv *::before, .fv *::after { box-sizing: border-box; }
 .fv {
-  width: 680px; max-width: 100%; height: var(--fv-hauteur);
+  width: 680px; max-width: 100%; height: var(--fv-hauteur); max-height: 100vh;
   padding: 22px 20px 14px;
-  display: grid; grid-template-columns: 132px minmax(0, 1fr);
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
   font-family: var(--fv-ui); color: var(--fv-encre);
   background: var(--fv-fond); text-align: left;
 }
@@ -65,7 +52,7 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 .fv button:focus-visible { outline: 2px solid var(--fv-accent); outline-offset: 3px; }
 
 /* ---------- Colonne de gauche ---------- */
-.fv-rail { padding: 0 14px 0 2px; border-right: 1px solid var(--fv-filet); display: flex; flex-direction: column; }
+.fv-rail { min-height: 0; overflow-y: auto; padding: 0 14px 0 2px; border-right: 1px solid var(--fv-filet); display: flex; flex-direction: column; scrollbar-width: none; }
 .fv-label { font: 600 12px/1.3 var(--fv-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fv-gris); }
 .fv-affaire { margin: 0 0 6px; font: 700 16px/1.15 var(--fv-ui); letter-spacing: -0.02em; white-space: nowrap; color: var(--fv-encre); }
 .fv-enqueteurs { margin-bottom: 20px; font: 400 12px/1.5 var(--fv-ui); color: var(--fv-gris); }
@@ -219,7 +206,7 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 .fv-jauge-nom { margin-top: 8px; font: 500 10.5px var(--fv-ui); letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; color: var(--fv-gris); }
 .fv-jauge-segment.is-obtenue .fv-jauge-nom { font-weight: 600; color: var(--fv-fin); }
 
-/* ---------- Variante B : deux états ---------- */
+/* ---------- Deux états du verdict ---------- */
 .fv-etat[hidden] { display: none; }
 .fv-etat--verdict { height: 100%; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; padding-right: 10px; }
 .fv-etat--verdict.fv-entre, .fv-etat--lecture.fv-entre { animation: fv-entree .4s var(--fv-courbe) both; }
@@ -260,17 +247,19 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 
 /* onglets */
 .fv-onglets { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+/* à 680 px : le détail (« June · Eddy », « 61 pistes ») passe sous le titre */
 .fv-onglet {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  min-height: 42px; padding: 0 12px; border: 1px solid var(--fv-filet); border-radius: 10px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 1px;
+  min-height: 42px; padding: 6px 12px; border: 1px solid var(--fv-filet); border-radius: 10px;
   background: transparent; text-align: left; cursor: pointer; transition: border-color .2s ease;
 }
 .fv-onglet:hover { border-color: rgba(18, 23, 38, 0.45); }
-.fv-onglet[aria-selected="true"] { padding: 0 15.5px; border: 1.5px solid var(--fv-encre); }
+.fv-onglet[aria-selected="true"] { padding: 5.5px 11.5px; border: 1.5px solid var(--fv-encre); }
+.fv-onglet .fv-onglet-num { grid-row: span 2; }
 .fv-onglet-num { font: 500 12px var(--fv-mono); color: var(--fv-accent); }
 .fv-onglet-titre { min-width: 0; font: 600 13px var(--fv-ui); color: var(--fv-gris); }
 .fv-onglet[aria-selected="true"] .fv-onglet-titre { font-weight: 700; color: var(--fv-encre); }
-.fv-onglet-info { font: 11px var(--fv-ui); white-space: nowrap; color: var(--fv-gris); }
+.fv-onglet-info { grid-column: 2; font: 11px/1.3 var(--fv-ui); white-space: nowrap; color: var(--fv-gris); }
 
 /* panneaux : seul celui affiché défile */
 .fv-panneaux { flex: 1; min-height: 0; position: relative; margin-top: 14px; }
@@ -354,7 +343,7 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 .fv-resultat.is-revele .fv-issue.is-choisie .fv-marque svg { animation: fv-coche .35s cubic-bezier(.2, .8, .2, 1.4) both; animation-delay: var(--d2, 0ms); }
 
 /* ---------- Pied ---------- */
-.fv-pied { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--fv-filet); }
+.fv-pied { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--fv-filet); }
 .fv-pied > :last-child { text-align: right; }
 .fv-progression { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 110px; }
 .fv-compteur { font: 11.5px var(--fv-mono); letter-spacing: 0.04em; color: var(--fv-gris); }
@@ -396,14 +385,11 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
 .fv pnj19 { color: #426ba4; }
 .fv pnj20 { color: #b18b42; }
 
-/* Séparations de scènes et jets dont le statut est partiel ou non précisé. */
+/* Séparations de scènes */
 .fv .fv-partie > p.fv-separateur { margin: 16px 0; text-align: center; text-indent: 0; }
-.fv-jet--partielle { --fv-jet: var(--fv-neutre); }
-.fv-jet--indetermine { --fv-jet: var(--fv-gris); }
 </style>
 </head>
 <body>
-
 
 <div class="fv" data-fin="bonne" lang="fr">
 
@@ -521,7 +507,7 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
         <p>Elle attacha son vélo à l’entrée peu avant vingt heures, traversa le hall désert et s’installa dans une salle inoccupée. À vingt heures onze, son téléphone vibra contre la table.</p>
         <p><em>21h, gradins.</em></p>
         <p>Rowane soupira. Encore près d’une heure à attendre.</p>
-        <p>Elle ouvrit sa conversation avec Valentina et remonta quelques échanges de la journée. Sa meilleure amie avait toujours quelque chose à raconter, même après une journée de cours passée ensemble. Rowane s’efforçait de répondre avec l’enthousiasme habituel, de rire à ses plaisanteries et de participer aux discussions malgré la difficulté croissante à en suivre le fil.v</p>
+        <p>Elle ouvrit sa conversation avec Valentina et remonta quelques échanges de la journée. Sa meilleure amie avait toujours quelque chose à raconter, même après une journée de cours passée ensemble. Rowane s’efforçait de répondre avec l’enthousiasme habituel, de rire à ses plaisanteries et de participer aux discussions malgré la difficulté croissante à en suivre le fil.</p>
         <p>Avec ses parents, les repas, les discussions sur ses études et les moments passés en famille exigeaient la même vigilance. Elle attendait généralement de retrouver sa chambre pour laisser libre cours à ce qu’elle avait contenu durant la journée.</p>
         <p>Au bas de leur conversation, elle commença à rédiger un message. Les dates et les événements s’y succédaient dans le désordre, au gré des mots qu’elle parvenait à trouver. Certaines phrases demeuraient inachevées, d’autres lui semblaient impossibles à expliquer sans reprendre toute l’histoire depuis le début. Elle rangea finalement son téléphone sans envoyer le texte.</p>
         <p>À vingt et une heures passées, Rowane descendit vers le terrain.</p>
@@ -1541,7 +1527,7 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
             </div>
             <div class="fv-panneaux">
               <div class="fv-panneau" data-panneau="consequences" role="tabpanel">
-              <div class="fv-impact-titre">Docteur Noxley &amp; Officier Spellman</div>
+              <div class="fv-impact-titre">Quelles conséquences pour vos actions ?</div>
               <div class="fv-impact-perso">
                 <div class="fv-impact-nom"><span class="fv-medaillon" aria-hidden="true">JN</span>June Noxley</div>
                 <p>Docteur Noxley, votre interprétation des résultats ADN a évité à Victor Halstead d'être poursuivi pour un meurtre qu'il n'avait pas commis. Votre travail n'est pas passé inaperçu au bureau du médecin légiste du comté de Wayne : vos conclusions sur le déroulement de l'agression ont été versées au dossier judiciaire d'Everett Vaughn et citées par le procureur devant le jury. L'absence de certains relevés de conservation durant la panne a toutefois valu au laboratoire un audit interne, au cours duquel vous avez dû rendre des comptes.</p>
@@ -2165,6 +2151,15 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
             </ul>
           </article>
 
+          <h3 class="fv-section-titre">Sort du coupable</h3>
+          <article class="fv-piste fv-piste--reussite">
+            <p class="fv-piste-question">Justice a-t-elle été rendue pour Rowane Hale ?</p>
+            <ul class="fv-issues">
+              <li class="fv-issue is-choisie">Everett Vaughn a été condamné pour son meurtre.</li>
+              <li class="fv-issue">Le meurtrier de Rowane n'a jamais été identifié.</li>
+              <li class="fv-issue">Victor Halstead a été condamné à sa place.</li>
+            </ul>
+          </article>
 
           <p class="fv-citation fv-citation--fin">Merci d’avoir participé à cette intrigue ! J’espère que vous vous êtes bien amusés :)</p>
 
@@ -2372,5 +2367,6 @@ html, body { margin: 0; padding: 0; background: #fbfaf7; }
   });
 })();
 </script>
+
 </body>
 </html>
