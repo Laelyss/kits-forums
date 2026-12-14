@@ -8,7 +8,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   ============================================================================
-  AFTER THE BELL — fin de scénario
+  AFTER THE BELL — fin de scénario (version iframe, sans fond, 680px max)
+  ----------------------------------------------------------------------------
+  Page destinée à être affichée dans une <iframe> sur Forumactif.
+  Bloc auto-porté : fond clair intégré, rendu identique sur le thème clair et le thème sombre.
+  Ne PAS remettre le filtre invert dans le post : il n'a plus d'utilité.
+  À servir via raw.githack (jamais raw.githubusercontent.com, qui renvoie
+  du text/plain et empêche l'affichage dans une iframe).
+
+  STRUCTURE
+  - .fv ........................ le bloc entier (aucun fond, aucun cadre)
+      data-fin="bonne|neutre|mauvaise"  → couleur de la fin + segment de jauge
+  - .fv-rail ................... colonne de gauche : titre + enquêteurs + fil des voix
+      .fv-voix-liste ........... VIDE dans le HTML : le script la remplit à partir des sections
+  - .fv-lecture ................ zone de lecture (défile à l'intérieur si le texte est long)
+      section.fv-partie ........ UNE section = UNE voix = UNE page
+         data-initiales="P1"   → texte du médaillon
+         data-nom="…"          → nom affiché dans le fil
+         data-verdict          → dernière section : le verdict scellé
+  - .fv-pied ................... Précédent / compteur + barre / Partie suivante
+
+  VERDICT (dans la section data-verdict)
+  1. En-tête fixe : « Fin obtenue », titre de la fin + phrase, jauge à droite
+  2. Deux onglets fixes : « Vos conséquences » / « Le bilan des dés »
+  3. Deux panneaux (.fv-panneau) ; seul le panneau affiché défile.
+     - « consequences » : .fv-impact-titre + un .fv-impact-perso par enquêteur.
+       Halo coloré en haut à droite par défaut ; Eddy porte la classe
+       .fv-impact-perso--miroir, qui place SON halo en haut à GAUCHE
+       (pour ne pas le mettre au même endroit que June).
+     - « bilan » : sections de choix (numéros automatiques) + remerciement.
+
+  RÉGLAGES COURANTS
+  - --fv-hauteur (section 1) : hauteur totale du bloc. Elle doit rester
+    égale au height de l'iframe dans le post. Elle est calibrée pour que
+    « Vos conséquences » tienne SANS défilement : si une barre apparaît
+    après une modification de texte, augmenter --fv-hauteur (et le height
+    de l'iframe) de 20px en 20px.
+  - Texte RP : 12px, justifié + césure (lang="fr" nécessaire), alinéa à la
+    romaine réservé aux paragraphes de dialogue (repérés par le script :
+    tout <p> commençant par un tiret cadratin « — » reçoit .fv-dialogue).
+
+  RAPPEL FORUMACTIF
+  - Le <script> est nécessaire (navigation, verdict, marquage des dialogues),
+    il tourne dans l'iframe : rien à installer côté forum.
   ============================================================================
 -->
 <style>
@@ -31,6 +73,7 @@ html, body {
   --fv-accent: #3640c9;         /* fil rouge, barre de progression */
   --fv-rouge: #c2312b;          /* coupable */
   --fv-papier: #f6f4ef;         /* texte posé sur un aplat d'encre */
+  --fv-fond: #fbfaf7;           /* fond opaque du bloc : rendu identique sur les deux thèmes du forum */
   --fv-ok: #2e7d5b;
   --fv-neutre: #8a6516;
   --fv-ko: #b23a3a;
@@ -40,7 +83,7 @@ html, body {
   --fv-creux: color-mix(in srgb, var(--fv-encre) 5%, #fff);       /* fond des éléments en creux (vitrines) */
   --fv-ombre: rgba(18, 23, 38, 0.12);                             /* ombre intérieure, teintée encre */
   --fv-fin: var(--fv-neutre);
-  --fv-hauteur: 900px;          /* hauteur totale : à garder = height de l'iframe */
+  --fv-hauteur: 920px;          /* hauteur totale : à garder = height de l'iframe */
   --fv-ui: 'Inter', system-ui, sans-serif;
   --fv-mono: 'JetBrains Mono', ui-monospace, monospace;
   --fv-courbe: cubic-bezier(.2, .8, .2, 1);
@@ -75,52 +118,36 @@ html, body {
 .fv pnj20 { color: #b18b42; } /* Camarade d'Everett */
 
 /* ============================================================
-   3. BLOC + RAIL (fil des voix en bande horizontale)
+   3. BLOC + RAIL (colonne de gauche, comme le prototype)
    ============================================================ */
 .fv, .fv *, .fv *::before, .fv *::after { box-sizing: border-box; }
 .fv {
   width: 100%; max-width: 680px; height: var(--fv-hauteur);
-  padding: 16px 20px 12px;
-  display: flex; flex-direction: column;
+  padding: 14px 18px 10px;
+  display: grid; grid-template-columns: 186px minmax(0, 1fr);
   font-family: var(--fv-ui); color: var(--fv-encre);
-  background: none; text-align: left;
+  background: var(--fv-fond); border-radius: 12px; text-align: left;
 }
 .fv button { font: inherit; }
 .fv button:focus-visible { outline: 2px solid var(--fv-accent); outline-offset: 3px; }
 
-.fv-rail {
-  flex: none;
-  padding: 0 0 8px; margin-bottom: 10px;
-  border-bottom: 1px solid var(--fv-filet);
-}
+.fv-rail { min-width: 0; padding: 0 14px 0 4px; border-right: 1px solid var(--fv-filet); }
 .fv-label { font: 600 11px/1.3 var(--fv-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fv-gris); }
-.fv-affaire { display: inline; margin: 0 10px 0 0; font: 700 17px/1.2 var(--fv-ui); letter-spacing: -0.02em; white-space: nowrap; color: var(--fv-encre); }
-.fv-enqueteurs { display: inline-block; font: 400 11.5px/1.5 var(--fv-ui); color: var(--fv-gris); }
+.fv-affaire { display: block; margin: 0 0 6px; font: 700 17px/1.2 var(--fv-ui); letter-spacing: -0.02em; white-space: nowrap; color: var(--fv-encre); }
+.fv-enqueteurs { display: block; margin-bottom: 14px; font: 400 10.5px/1.4 var(--fv-ui); color: var(--fv-gris); }
 .fv-enqueteurs span { white-space: nowrap; }
 
-/* le fil des voix défile horizontalement */
-.fv-voix-liste {
-  display: flex; gap: 6px;
-  margin-top: 6px; padding: 2px;
-  overflow-x: auto; scrollbar-width: thin;
-}
-.fv-voix-liste::-webkit-scrollbar { height: 4px; }
-.fv-voix-liste::-webkit-scrollbar-thumb { background: var(--fv-filet); border-radius: 2px; }
-
-/* une voix dans le fil */
+/* le fil des voix, vertical comme dans le prototype */
+.fv-voix-liste { display: block; }
 .fv-voix {
-  position: relative; flex: none;
-  display: inline-flex; align-items: center; gap: 7px;
-  height: 34px; padding: 3px 10px 3px 4px;
-  border: 1px solid transparent; border-radius: 10px; background: transparent;
-  text-align: left; cursor: pointer;
-  transition: opacity .2s ease, border-color .2s ease, background-color .2s ease;
+  position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center;
+  width: 100%; height: 44px; padding: 4px 0;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+  transition: opacity .2s ease;
 }
 .fv-voix:hover { opacity: .8; }
-.fv-voix.is-active { border-color: var(--fv-filet); background: var(--fv-creux); }
 .fv-medaillon {
-  position: relative; z-index: 1; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 8px; font: 700 10px var(--fv-ui);
   background: var(--fv-creux); border: 1px solid var(--fv-filet); color: var(--fv-gris);
   box-shadow: inset 1px 1px 2px var(--fv-ombre), inset -1px -1px 1px rgba(255, 255, 255, .9);
@@ -135,30 +162,30 @@ html, body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 5px -2px rgba(18, 23, 38, .45);
 }
 .fv-voix--coupable.is-lu .fv-medaillon { background: linear-gradient(180deg, color-mix(in srgb, var(--fv-rouge) 82%, #fff), var(--fv-rouge)); border-color: var(--fv-rouge); }
-/* actif : relief + halo d'accent autour */
+/* actif : relief + halo d'accent autour (l'anneau prend la couleur du fond) */
 .fv-voix.is-active .fv-medaillon {
   background: linear-gradient(180deg, color-mix(in srgb, var(--fv-encre) 80%, #fff), var(--fv-encre));
   border-color: var(--fv-encre); color: var(--fv-papier); opacity: 1;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 2.5px #fff, 0 0 0 4px color-mix(in srgb, var(--fv-accent) 55%, transparent), 0 4px 12px -3px color-mix(in srgb, var(--fv-accent) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 2.5px var(--fv-fond), 0 0 0 4px color-mix(in srgb, var(--fv-accent) 55%, transparent), 0 4px 12px -3px color-mix(in srgb, var(--fv-accent) 45%, transparent);
 }
 .fv-voix--coupable.is-active .fv-medaillon {
   background: linear-gradient(180deg, color-mix(in srgb, var(--fv-rouge) 80%, #fff), var(--fv-rouge)); border-color: var(--fv-rouge);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 2.5px #fff, 0 0 0 4px color-mix(in srgb, var(--fv-rouge) 55%, transparent), 0 4px 12px -3px color-mix(in srgb, var(--fv-rouge) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 2.5px var(--fv-fond), 0 0 0 4px color-mix(in srgb, var(--fv-rouge) 55%, transparent), 0 4px 12px -3px color-mix(in srgb, var(--fv-rouge) 45%, transparent);
 }
 .fv-voix-texte { min-width: 0; }
-.fv-voix-nom { display: block; font: 400 12px/1.2 var(--fv-ui); white-space: nowrap; color: var(--fv-gris); }
+.fv-voix-nom { display: block; font: 400 11.5px/1.25 var(--fv-ui); color: var(--fv-gris); }
 .fv-voix.is-active .fv-voix-nom { font-weight: 600; color: var(--fv-encre); }
 .fv-voix--coupable .fv-voix-nom { font-style: italic; color: var(--fv-rouge); }
 .fv-voix--coupable.is-active .fv-voix-nom { color: var(--fv-rouge); }
-.fv-voix-heure { display: none; } /* masqué : place réservée au texte */
-/* tronçon de fil (vertical en version large) : inutile en bande horizontale */
-.fv-lien { display: none; }
+.fv-voix-heure { display: none; } /* masqué : pas de place en 186px */
+/* tronçon de fil entre deux voix : se colore quand la voix est passée */
+.fv-lien { position: absolute; left: 12.5px; top: 32px; width: 1px; height: 12px; background: var(--fv-filet); transition: background-color .5s ease; }
+.fv-voix.is-lu .fv-lien { background: var(--fv-accent); }
 
-/* ============================================================
    4. ZONE DE LECTURE : texte RP, dialogues, séparateurs
    ============================================================ */
-.fv-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.fv-lecture { flex: 1; min-height: 0; overflow-y: auto; padding-right: 10px; }
+.fv-main { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; padding-left: 16px; }
+.fv-lecture { flex: 1; min-height: 0; overflow-y: auto; padding-right: 8px; }
 .fv-lecture::-webkit-scrollbar { width: 6px; }
 .fv-lecture::-webkit-scrollbar-thumb { background: var(--fv-filet); border-radius: 3px; }
 .fv-partie { max-width: none; }
@@ -246,7 +273,7 @@ html, body {
 /* ============================================================
    6. VERDICT : sceau, en-tête, jauge, onglets
    ============================================================ */
-.fv-sceau { height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 480px; }
+.fv-sceau { height: 100%; display: flex; flex-direction: column; justify-content: center; }
 .fv-sceau[hidden], .fv-resultat[hidden] { display: none; }
 .fv-sceau h2 { margin: 10px 0 0; font: 700 34px/1 var(--fv-ui); letter-spacing: -0.025em; color: var(--fv-encre); }
 .fv-sceau p { margin: 14px 0 22px; font: 400 14px/1.6 var(--fv-ui); color: var(--fv-gris); }
@@ -263,7 +290,7 @@ html, body {
 .fv-resultat { height: 100%; display: flex; flex-direction: column; counter-reset: fv-section; }
 .fv-resultat-tete { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .fv-masquer { min-height: 18px; padding: 0; border: 0; background: transparent; color: var(--fv-gris); font: 12px var(--fv-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.fv-fin { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: end; margin-top: 2px; }
+.fv-fin { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: end; margin-top: 2px; }
 .fv-fin-titre { margin: 0; font: 700 28px/1 var(--fv-ui); letter-spacing: -0.03em; color: var(--fv-fin); }
 .fv-fin-sous { margin: 5px 0 0; font: italic 400 13px/1.4 var(--fv-ui); color: var(--fv-encre); }
 .fv-jauge { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding-bottom: 2px; }
@@ -273,10 +300,10 @@ html, body {
 .fv-jauge-segment.is-obtenue .fv-jauge-nom { font-weight: 600; color: var(--fv-fin); }
 
 /* onglets */
-.fv-onglets { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.fv-onglets { flex: none; display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
 .fv-onglet {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px;
-  min-height: 42px; padding: 0 12px; border: 1px solid var(--fv-filet); border-radius: 10px;
+  min-height: 38px; padding: 0 12px; border: 1px solid var(--fv-filet); border-radius: 10px;
   background: transparent; text-align: left; cursor: pointer; transition: border-color .2s ease;
 }
 .fv-onglet:hover { border-color: rgba(18, 23, 38, 0.45); }
@@ -290,80 +317,80 @@ html, body {
    7. VERDICT : PANNEAUX (conséquences, bilan des dés)
    ============================================================ */
 /* panneaux : seul celui affiché défile */
-.fv-panneaux { flex: 1; min-height: 0; position: relative; margin-top: 14px; }
-.fv-panneau { position: absolute; inset: 0; overflow-y: auto; padding-right: 10px; }
+.fv-panneaux { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
+.fv-panneau { position: absolute; inset: 0; overflow-y: auto; padding-right: 8px; }
 .fv-panneau[hidden] { display: none; }
 .fv-panneau::-webkit-scrollbar { width: 6px; }
 .fv-panneau::-webkit-scrollbar-thumb { background: var(--fv-filet); border-radius: 3px; }
 .fv-panneau.fv-entre { animation: fv-entree .4s var(--fv-courbe) both; }
 
 /* conséquences — calibré pour tenir SANS défilement */
-.fv-impact-titre { margin-bottom: 10px; font: 700 11px/1.3 var(--fv-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fv-accent); }
+.fv-impact-titre { margin-bottom: 8px; font: 700 10.5px/1.3 var(--fv-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fv-accent); }
 /* vitrine en retrait : halo de couleur (position réglable) + verre dépoli par-dessus */
 .fv-impact-perso {
-  --fv-halo-x: calc(100% - 110px);   /* June : halo en haut à droite */
-  --fv-halo-y: 46px;
+  --fv-halo-x: calc(100% - 90px);   /* June : halo en haut à droite */
+  --fv-halo-y: 40px;
   --fv-halo-perso: var(--fv-accent);
   position: relative; isolation: isolate; overflow: hidden;
-  padding: 14px 20px 12px; border-radius: 12px;
+  padding: 12px 16px 10px; border-radius: 12px;
   background:
-    radial-gradient(170px 110px at var(--fv-halo-x) var(--fv-halo-y), color-mix(in srgb, var(--fv-halo-perso) 38%, transparent), transparent),
+    radial-gradient(150px 100px at var(--fv-halo-x) var(--fv-halo-y), color-mix(in srgb, var(--fv-halo-perso) 38%, transparent), transparent),
     var(--fv-creux);
   box-shadow: inset 1px 1px 4px var(--fv-ombre), inset -1px -1px 3px rgba(255, 255, 255, .9);
 }
 /* Eddy : halo en haut à GAUCHE, pour ne pas le placer comme June */
-.fv-impact-perso--miroir { --fv-halo-x: 110px; }
+.fv-impact-perso--miroir { --fv-halo-x: 90px; }
 .fv-impact-perso::after {
-  content: ""; position: absolute; z-index: -1; inset: 8px; border-radius: 9px;
+  content: ""; position: absolute; z-index: -1; inset: 7px; border-radius: 9px;
   background: rgba(255, 255, 255, .55);
   -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
   box-shadow: inset 0 1px 0 #fff, 0 8px 18px -12px rgba(18, 23, 38, .35);
 }
-.fv-impact-perso + .fv-impact-perso { margin-top: 10px; }
-.fv-impact-nom { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: 600 13px/1.3 var(--fv-ui); letter-spacing: -.005em; color: var(--fv-encre); }
-.fv-impact-nom .fv-medaillon { width: 22px; height: 22px; border-radius: 7px; font-size: 9px; background: var(--fv-encre); border-color: var(--fv-encre); color: var(--fv-papier); }
-.fv-impact-perso p { margin: 0 0 6px; text-indent: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; font: 400 11.5px/1.5 var(--fv-ui); color: var(--fv-encre); }
+.fv-impact-perso + .fv-impact-perso { margin-top: 8px; }
+.fv-impact-nom { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font: 600 12.5px/1.3 var(--fv-ui); letter-spacing: -.005em; color: var(--fv-encre); }
+.fv-impact-nom .fv-medaillon { width: 20px; height: 20px; border-radius: 6px; font-size: 8.5px; background: var(--fv-encre); border-color: var(--fv-encre); color: var(--fv-papier); }
+.fv-impact-perso p { margin: 0 0 5px; text-indent: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; font: 400 11px/1.45 var(--fv-ui); color: var(--fv-encre); }
 .fv-impact-perso p:last-child { margin-bottom: 0; }
 
 /* phrases centrées (conclusion des conséquences, remerciement en fin de bilan) */
-.fv-citation { max-width: 480px; margin: 18px auto 0; text-align: center; font: italic 400 12px/1.55 var(--fv-ui); color: var(--fv-gris); }
-.fv-citation--fin { margin: 30px auto 6px; }
+.fv-citation { max-width: 420px; margin: 14px auto 0; text-align: center; font: italic 400 11.5px/1.5 var(--fv-ui); color: var(--fv-gris); }
+.fv-citation--fin { margin: 26px auto 6px; }
 
 /* sections de choix (numéro automatique) */
-.fv-section-titre { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 0; font: 700 15px/1.3 var(--fv-ui); letter-spacing: -0.01em; color: var(--fv-encre); }
+.fv-section-titre { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 0; font: 700 14px/1.3 var(--fv-ui); letter-spacing: -0.01em; color: var(--fv-encre); }
 .fv-panneau > .fv-section-titre:first-child { margin-top: 4px; }
-.fv-section-titre::before { counter-increment: fv-section; content: counter(fv-section, decimal-leading-zero); font: 500 11px var(--fv-mono); letter-spacing: 0.04em; color: var(--fv-accent); }
+.fv-section-titre::before { counter-increment: fv-section; content: counter(fv-section, decimal-leading-zero); font: 500 10.5px var(--fv-mono); letter-spacing: 0.04em; color: var(--fv-accent); }
 
 /* une piste */
 .fv-piste--reussite  { --fv-statut: var(--fv-ok);     --fv-statut-teinte: var(--fv-ok-teinte); }
 .fv-piste--partielle { --fv-statut: var(--fv-neutre); --fv-statut-teinte: var(--fv-neutre-teinte); }
 .fv-piste--echec     { --fv-statut: var(--fv-ko);     --fv-statut-teinte: var(--fv-ko-teinte); }
-.fv-piste { margin: 18px 0 0; }
-.fv-piste-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.fv-piste-titre { margin: 0; min-width: 0; font: 400 13px/1.3 var(--fv-ui); color: var(--fv-gris); }
+.fv-piste { margin: 16px 0 0; }
+.fv-piste-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fv-piste-titre { margin: 0; min-width: 0; font: 400 12px/1.3 var(--fv-ui); color: var(--fv-gris); }
 .fv-piste-titre b { font-weight: 600; color: var(--fv-encre); }
 .fv-statut {
-  flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 999px;
-  font: 700 9.5px var(--fv-ui); letter-spacing: 0.09em; text-transform: uppercase;
+  flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 2px 5px; border-radius: 999px;
+  font: 700 9px var(--fv-ui); letter-spacing: 0.09em; text-transform: uppercase;
   background: var(--fv-statut-teinte); color: var(--fv-statut);
 }
-.fv-piste-jet { margin-top: 3px; font: 10.5px var(--fv-mono); color: var(--fv-gris); }
-.fv-piste-question { margin: 6px 0 8px; font: italic 400 12.5px/1.45 var(--fv-ui); color: var(--fv-encre); }
-.fv-issues { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.fv-piste-jet { margin-top: 3px; font: 10px var(--fv-mono); color: var(--fv-gris); }
+.fv-piste-question { margin: 5px 0 7px; font: italic 400 12px/1.4 var(--fv-ui); color: var(--fv-encre); }
+.fv-issues { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .fv-issue {
-  display: flex; align-items: center; gap: 10px; min-height: 34px; margin: 0; padding: 6px 12px; border-radius: 10px;
-  border: 1px solid transparent; font: 400 12px/1.45 var(--fv-ui); color: var(--fv-gris);
+  display: flex; align-items: center; gap: 9px; min-height: 32px; margin: 0; padding: 5px 10px; border-radius: 9px;
+  border: 1px solid transparent; font: 400 11.5px/1.4 var(--fv-ui); color: var(--fv-gris);
 }
 /* issue obtenue : en creux, la couleur du statut rayonne depuis la pastille (même logique que le voyant des dés) */
 .fv-issue.is-choisie {
   border: 1px solid color-mix(in srgb, var(--fv-statut) 22%, var(--fv-filet));
   font-weight: 500; color: var(--fv-encre);
   background:
-    radial-gradient(130px 70px at 21px 50%, color-mix(in srgb, var(--fv-statut) 22%, transparent), transparent 75%),
+    radial-gradient(120px 60px at 19px 50%, color-mix(in srgb, var(--fv-statut) 22%, transparent), transparent 75%),
     color-mix(in srgb, var(--fv-statut) 4%, var(--fv-creux));
   box-shadow: inset 1px 1px 3px var(--fv-ombre), inset -1px -1px 2px rgba(255, 255, 255, .9);
 }
-.fv-marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(18, 23, 38, 0.28); }
+.fv-marque { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(18, 23, 38, 0.28); }
 .fv-issue.is-choisie .fv-marque { border: 0; background: var(--fv-statut); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fv-statut) 18%, transparent); }
 .fv-marque svg { display: block; }
 
@@ -374,7 +401,6 @@ html, body {
 .fv-resultat.is-revele .fv-piste { animation: fv-rangee .5s var(--fv-courbe) both; animation-delay: var(--d, 0ms); }
 .fv-resultat.is-revele .fv-issue.is-choisie .fv-marque svg { animation: fv-coche .35s cubic-bezier(.2, .8, .2, 1.4) both; animation-delay: var(--d2, 0ms); }
 
-/* ============================================================
    8. PIED DE PAGE
    ============================================================ */
 .fv-pied { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--fv-filet); }
