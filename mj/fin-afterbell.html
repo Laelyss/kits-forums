@@ -1,6 +1,24 @@
 <!--
   ============================================================================
-  AFTER THE BELL — fin de scénario 
+  AFTER THE BELL — fin de scénario (version « Contemporain », fond opaque)
+  ----------------------------------------------------------------------------
+  Fichier de référence pour l'intégration sur Forumactif.
+  Tout est préfixé « fv- » pour ne pas entrer en conflit avec le CSS du forum.
+  Bloc 680 x 920 px, à servir tel quel dans une iframe.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<title>After the Bell — fin de scénario</title>
+<style>
+html, body { margin: 0; padding: 0; background: #fbfaf7; }
+ :
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
   ============================================================================
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
@@ -15,6 +33,7 @@
   --fv-accent: #3640c9;         /* fil rouge, barre de progression */
   --fv-rouge: #c2312b;          /* coupable */
   --fv-papier: #f6f4ef;         /* texte posé sur un aplat d'encre */
+  --fv-fond: #fbfaf7;           /* fond opaque du bloc : rendu identique sur les deux thèmes du forum */
   --fv-ok: #2e7d5b;
   --fv-neutre: #8a6516;
   --fv-ko: #b23a3a;
@@ -40,7 +59,7 @@
   padding: 22px 20px 14px;
   display: grid; grid-template-columns: 132px minmax(0, 1fr);
   font-family: var(--fv-ui); color: var(--fv-encre);
-  background: none; text-align: left;
+  background: var(--fv-fond); text-align: left;
 }
 .fv button { font: inherit; }
 .fv button:focus-visible { outline: 2px solid var(--fv-accent); outline-offset: 3px; }
@@ -382,6 +401,9 @@
 .fv-jet--partielle { --fv-jet: var(--fv-neutre); }
 .fv-jet--indetermine { --fv-jet: var(--fv-gris); }
 </style>
+</head>
+<body>
+
 
 <div class="fv" data-fin="bonne" lang="fr">
 
@@ -2350,3 +2372,5 @@
   });
 })();
 </script>
+</body>
+</html>
