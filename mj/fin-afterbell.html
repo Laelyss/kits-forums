@@ -78,7 +78,7 @@ html, body {
 .fv {
   width: 100%; max-width: 680px; height: var(--fv-hauteur);
   padding: 14px 18px 10px;
-  display: grid; grid-template-columns: 186px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  display: grid; grid-template-columns: 178px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
   font-family: var(--fv-ui); color: var(--fv-encre);
   background: var(--fv-fond); border-radius: 12px; text-align: left;
 }
@@ -138,7 +138,7 @@ html, body {
 
 /* 4. Zone de lecture */
 .fv-main { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; padding-left: 16px; }
-.fv-lecture { flex: 1; min-height: 0; overflow-y: auto; padding-right: 8px; }
+.fv-lecture { flex: 1; min-height: 0; overflow-y: auto; padding-right: 10px; }
 .fv-lecture::-webkit-scrollbar { width: 6px; }
 .fv-lecture::-webkit-scrollbar-thumb { background: var(--fv-filet); border-radius: 3px; }
 .fv-partie { max-width: none; }
@@ -409,7 +409,6 @@ html, body {
         <p>À quelques mètres du bureau, Kowalski ralentit.</p>
         <p>— <kow>Et gardez en tête que votre empressement à trouver un coupable ne vous dispense jamais de travailler correctement. Je n’ai aucune envie d’expliquer aux parents que nous avions de quoi faire condamner le meurtrier de leur fille et que nous avons gâché cette possibilité. </kow></p>
         <p class="fv-separateur">***</p>
-        <p>Le bureau de Doyle</p>
         <p>Depuis leur arrivée chez le proviseur adjoint, Sarah et Alphonse Hale n’avaient obtenu qu’une seule réponse à leurs questions : l’enquêteur chargé de l’affaire viendrait leur parler. L’attente n’avait fait qu’accroître leur inquiétude.</p>
         <p>Sarah se leva dès que la porte s’ouvrit.</p>
         <p>— <pnj6>Est-ce que quelqu’un va enfin nous expliquer ce qui se passe ? On nous demande de venir de toute urgence, il y a des policiers partout dans le lycée et monsieur Doyle nous fait attendre ici depuis tout à l’heure. Où est notre fille ? </pnj6></p>
@@ -422,31 +421,28 @@ html, body {
         <p>Sarah lui demanda de répéter. Son mari avait déjà compris ; il se laissa retomber sur sa chaise, les deux mains plaquées contre son visage.</p>
         <p>— <pnj6>Mais… Non, attendez. Vous êtes certain que c’est Rowane ? Vous avez vérifié ? </pnj6></p>
         <p>Il fallut leur confirmer l’identité de Rowane. Sarah tenta encore de prononcer le prénom de sa fille, mais les sanglots l’empêchèrent de terminer sa phrase.</p>
-        <p>Alphonse se releva pour la prendre dans ses bras. Il pleurait à son tour.</p>
-        <p>Doyle rapprocha une chaise et déposa une boîte de mouchoirs à portée de main. Kowalski garda son carnet fermé durant les minutes qui suivirent.</p>
+        <p>Alphonse la pris dans ses bras. Il pleurait à son tour. Une boite de mouchoir leur fut apporté.
         <p>Alphonse fut le premier à reprendre la parole.</p>
         <p>— <pnj5>Qu’est-ce qui lui est arrivé ? </pnj5></p>
-        <p>Kowalski leur expliqua que la mort de Rowane faisait l’objet d’une enquête criminelle : les premières constatations indiquaient qu’elle avait été agressée.</p>
+        <p>Kowalski leur expliqua que les premières constatations révélaient une agression et qu’une enquête criminelle avait été ouverte.</p>
         <p>Sarah releva brusquement la tête.</p>
         <p>— <pnj6>Elle était toute seule ? </pnj6></p>
-        <p>Sa voix se brisa de nouveau.</p>
+        <p>Il lui fallut reprendre son souffle avant de poursuivre, la voix tremblante :</p>
         <p>— <pnj6>Est-ce qu’elle a souffert ? </pnj6></p>
-        <p>Kowalski se tourna vers le docteur Noxley.</p>
+        <p>L’inspecteur laissa au docteur Noxley le soin de lui répondre.</p>
         <div class="fv-jet fv-jet--reussite" data-jet-original="[NOXLEY : 13 — VOS MOTS SONT ENTENDUS]">
           <span class="fv-jet-score">13</span>
           <span class="fv-jet-texte"><span class="fv-jet-qui">NOXLEY </span><span class="fv-jet-resultat">VOS MOTS SONT ENTENDUS</span></span>
         </div>
         <p>La légiste évoqua essentiellement le traumatisme crânien et la rapidité de la perte de connaissance. Leur fille n’aurait guère eu le temps de comprendre ce qui lui arrivait.</p>
-        <p>Sarah ferma les yeux et serra la main de son mari. Alphonse remercia la légiste d’une voix étranglée.</p>
-        <p>Après quelques minutes, Kowalski leur proposa de reporter l’entretien. Leur aide lui serait précieuse pour retracer les derniers jours de Rowane, mais ils pouvaient préférer retrouver leurs proches.</p>
-        <div class="fv-jet fv-jet--reussite" data-jet-original="[LES HALE : 19 — ILS ACCEPTENT DE COOPÉRER]">
+        <p>Sarah ferma les yeux et serra la main de son mari.</p>
+        <p>Voyant combien les Hale étaient éprouvés, Kowalski leur demanda s’ils se sentaient en mesure de répondre à quelques questions ou s’ils préféraient reporter l’entretien.</p>
+        <div class="fv-jet fv-jet--reussite" data-jet-original="[LES HALE : 19 — COOPERATION]">
           <span class="fv-jet-score">19</span>
-          <span class="fv-jet-texte"><span class="fv-jet-qui">LES HALE </span><span class="fv-jet-resultat">ILS ACCEPTENT DE COOPÉRER</span></span>
+          <span class="fv-jet-texte"><span class="fv-jet-qui">LES HALE </span><span class="fv-jet-resultat">COOPERATION</span></span>
         </div>
-        <p>Alphonse consulta sa femme du regard. Sarah essuya ses joues avec un mouchoir déjà froissé entre ses doigts.</p>
         <p>— <pnj6>Demandez-nous ce que vous voulez savoir. </pnj6></p>
-        <p>Son mari acquiesça.</p>
-        <p>Le carnet fut enfin ouvert.</p>
+        <p>Kowalski ouvrit son carnet.</p>
         <p>Les Hale étaient absents de chez eux le mercredi soir. Depuis plusieurs années, leur fille avait l’habitude de prolonger ses journées au lycée pour travailler. Cette soirée ne leur avait donc inspiré aucune inquiétude particulière.</p>
         <p>— <pnj6>Elle aimait travailler ici. À la maison, elle disait qu’elle se laissait facilement distraire, </pnj6> expliqua Sarah, avant d’essuyer de nouvelles larmes. <pnj6>Il fallait parfois qu’on lui rappelle de lever un peu le pied. </pnj6></p>
         <p>— <kow>Ces dernières semaines, est-ce que vous aviez remarqué un changement dans son comportement ? Quelque chose qui vous aurait préoccupés ? </kow></p>
@@ -458,17 +454,16 @@ html, body {
         <p>— <kow>J’ai relevé plusieurs absences injustifiées dans son dossier scolaire. Est-ce qu’elle vous en avait parlé ? </kow></p>
         <p>— <pnj5>Des absences ? </pnj5> s’étonna Alphonse. <pnj5>À quels cours ? </pnj5></p>
         <p>D’après le dossier, elles se concentraient sur les mêmes créneaux depuis plusieurs semaines.</p>
-        <p>Sarah se tourna vers Doyle.</p>
-        <p>— <pnj6>Pourquoi est-ce que nous n’avons jamais été prévenus ? Nous aurions pu en parler avec elle. </pnj6></p>
-        <p>L’émotion la submergea de nouveau. Alphonse tenta d’obtenir une explication auprès du proviseur adjoint, qui dut reconnaître qu’aucune alerte ne leur avait été adressée.</p>
-        <p>La discussion avec Doyle terminée, Kowalski aborda les fréquentations de Rowane.</p>
-        <p>Valentina fut la première à être évoquée. Les deux adolescentes étaient amies depuis des années et les Hale connaissaient bien la jeune Reyes.</p>
+        <p>Sarah se tourna vers l'adjoint</p>
+        <p>— <pnj6>Pourquoi est-ce que nous n’avons jamais été prévenus ? </pnj6></p>
+        <p>L’émotion la submergea de nouveau. Alphonse tenta d’obtenir une explication auprès du proviseur, qui dut reconnaître difficilemment qu’aucune alerte ne leur avait été adressée.</p>
+        <p>Puis Valentina fut la première à être évoquée.</p>
         <p>— <pnj6>Elle sait, Valentina ? </pnj6> demanda Sarah. <pnj6>Pour Rowane ? </pnj6></p>
-        <p>Avant de clore l’entretien, Kowalski leur annonça que le téléphone avait été retrouvé et leur demanda l’autorisation d’en examiner le contenu, sans évoquer les découvertes de Spellman.</p>
+        <p>On lui répondit d'un honchement de tête. Avant de clore l’entretien, Kowalski leur annonça que le téléphone avait été retrouvé et leur demanda l’autorisation d’en examiner le contenu, sans évoquer les découvertes de Spellman.</p>
         <p>— <pnj5>Si ça peut vous aider à comprendre ce qui lui est arrivé… Oui, bien sûr, </pnj5> acquiesça Alphonse.</p>
         <p>Sarah donna également son accord. Tous deux signèrent le formulaire.</p>
         <p>Avant le départ des policiers, Doyle remit au docteur Noxley son échantillon ADN, sans commentaire.</p>
-        <p>Les Hale demeurèrent dans le bureau, auprès du proviseur adjoint. Il leur fallait encore prévenir leurs proches.</p>
+        <p>Les Hale demeurèrent dans le bureau, auprès du proviseur adjoint.</p>
         <p>Kowalski et Spellman partirent au dépôt pour placer le téléphone sous scellés. Le docteur Noxley regagna son laboratoire avec les prélèvements de la matinée.</p>
       </section>
 
