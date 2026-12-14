@@ -1421,11 +1421,14 @@ html, body {
           <span><span class="fv-signature-nom">Épilogue</span></span>
         </header>
         <p><strong>DETROIT FREE PRESS — Vendredi 20 novembre 2026</strong></p>
+        <br>
         <p><strong>Au lycée Martin Luther King Jr., une rentrée sans Rowane Hale</strong></p>
         <p><em>Par Nadia Fenwick</em></p>
+        <br>
         <p>Depuis la rentrée de septembre, l'accès au terrain de sport du lycée Martin Luther King Jr., à Midtown, est fermé à clé dès dix-huit heures. Une grille barre désormais l'allée asphaltée qui contourne le bâtiment et deux nouvelles caméras couvrent les gradins métalliques. C'est sous ces gradins que trois élèves avaient découvert le corps de Rowane Hale, 17 ans, le matin du jeudi 2 avril.</p>
         <p>« Il a fallu plusieurs semaines avant que les élèves reprennent l'habitude de déjeuner dehors. Même avec les beaux jours, ils préféraient rester près du bâtiment », se souvient une employée du lycée.</p>
         <p>Le 12 novembre, le tribunal du comté de Wayne a condamné Everett Vaughn, ancien élève de l'établissement âgé de 18 ans au moment des faits, à une peine de quarante-cinq à soixante-dix ans de prison. Le 6 octobre, après deux semaines d'audience, le jury l'avait déclaré coupable de meurtre au second degré, d'extorsion et de production de matériel pédopornographique. Détenu depuis le mois de juin, Vaughn ne pourra prétendre à une libération conditionnelle avant 2071. Il sera également soumis à une inscription de vingt-cinq ans au registre des délinquants sexuels du Michigan, hors période d'incarcération.</p>
+        <br>
         <p>Au lycée, beaucoup se souviennent surtout de sa moto.</p>
         <p>« Il arrivait tous les matins avec, il se garait toujours au même endroit, près de l'entrée du parking. Tout le monde le connaissait un peu, sans vraiment le connaître », raconte une élève de terminale.</p>
         <p>Pour plusieurs de ses anciens camarades, la découverte du détail des faits reprochés à Vaughn remonte aux premières audiences du mois de septembre. Certains avaient partagé ses cours durant plusieurs années.</p>
@@ -2176,7 +2179,7 @@ html, body {
         <span class="fv-compteur">01 / 10</span>
         <span class="fv-progression-piste"><span class="fv-progression-remplie"></span></span>
       </div>
-      <div><button type="button" class="fv-bouton fv-suiv"><span class="fv-suiv-texte">Partie suivante</span>
+      <div><button type="button" class="fv-bouton fv-suiv"><span class="fv-suiv-texte">Suivant</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
@@ -2263,7 +2266,7 @@ html, body {
       barre.style.width = Math.round((courant + 1) / parties.length * 100) + '%';
       prec.disabled = courant === 0;
       suiv.disabled = courant === parties.length - 1;
-      suivTexte.textContent = courant === parties.length - 1 ? 'Fin du dossier'
+      suivTexte.textContent = courant === parties.length - 1 ? 'Fin'
         : (courant === parties.length - 2 ? 'Le verdict' : 'Partie suivante');
     }
 
