@@ -8,48 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   ============================================================================
-  AFTER THE BELL — fin de scénario (version iframe, sans fond, 680px max)
-  ----------------------------------------------------------------------------
-  Page destinée à être affichée dans une <iframe> sur Forumactif.
-  Aucun fond : le bloc se pose directement sur le thème du forum.
-  À servir via raw.githack (jamais raw.githubusercontent.com, qui renvoie
-  du text/plain et empêche l'affichage dans une iframe).
-
-  STRUCTURE
-  - .fv ........................ le bloc entier (aucun fond, aucun cadre)
-      data-fin="bonne|neutre|mauvaise"  → couleur de la fin + segment de jauge
-  - .fv-rail ................... bande du haut : titre + enquêteurs + fil des voix
-      .fv-voix-liste ........... VIDE dans le HTML : le script la remplit à partir des sections
-  - .fv-lecture ................ zone de lecture (défile à l'intérieur si le texte est long)
-      section.fv-partie ........ UNE section = UNE voix = UNE page
-         data-initiales="P1"   → texte du médaillon
-         data-nom="…"          → nom affiché dans le fil
-         data-verdict          → dernière section : le verdict scellé
-  - .fv-pied ................... Précédent / compteur + barre / Partie suivante
-
-  VERDICT (dans la section data-verdict)
-  1. En-tête fixe : « Fin obtenue », titre de la fin + phrase, jauge à droite
-  2. Deux onglets fixes : « Vos conséquences » / « Le bilan des dés »
-  3. Deux panneaux (.fv-panneau) ; seul le panneau affiché défile.
-     - « consequences » : .fv-impact-titre + un .fv-impact-perso par enquêteur.
-       Halo coloré en haut à droite par défaut ; Eddy porte la classe
-       .fv-impact-perso--miroir, qui place SON halo en haut à GAUCHE
-       (pour ne pas le mettre au même endroit que June).
-     - « bilan » : sections de choix (numéros automatiques) + remerciement.
-
-  RÉGLAGES COURANTS
-  - --fv-hauteur (section 1) : hauteur totale du bloc. Elle doit rester
-    égale au height de l'iframe dans le post. Elle est calibrée pour que
-    « Vos conséquences » tienne SANS défilement : si une barre apparaît
-    après une modification de texte, augmenter --fv-hauteur (et le height
-    de l'iframe) de 20px en 20px.
-  - Texte RP : 12px, justifié + césure (lang="fr" nécessaire), alinéa à la
-    romaine réservé aux paragraphes de dialogue (repérés par le script :
-    tout <p> commençant par un tiret cadratin « — » reçoit .fv-dialogue).
-
-  RAPPEL FORUMACTIF
-  - Le <script> est nécessaire (navigation, verdict, marquage des dialogues),
-    il tourne dans l'iframe : rien à installer côté forum.
+  AFTER THE BELL — fin de scénario
   ============================================================================
 -->
 <style>
