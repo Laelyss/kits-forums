@@ -1498,12 +1498,12 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
             <div class="fv-entrees fv-rv">
               <button type="button" class="fv-entree" data-panneau="consequences">
                 <span class="fv-onglet-num">01</span>
-                <span class="fv-entree-texte"><span class="fv-entree-titre">Vos conséquences</span><span class="fv-entree-info">Ce que la fin change pour June et Eddy</span></span>
+                <span class="fv-entree-texte"><span class="fv-entree-titre">Vos conséquences</span><span class="fv-entree-info">Docteur Noxley & Officier Spellman</span></span>
                 <span class="fv-entree-fleche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
               </button>
               <button type="button" class="fv-entree" data-panneau="bilan">
                 <span class="fv-onglet-num">02</span>
-                <span class="fv-entree-texte"><span class="fv-entree-titre">Le bilan des dés</span><span class="fv-entree-info"><span class="fv-compte"></span> pistes · 47 dés lancés</span></span>
+                <span class="fv-entree-texte"><span class="fv-entree-titre">Le bilan des dés</span><span class="fv-entree-info"><span class="fv-compte"></span> pistes · 47 dés</span></span>
                 <span class="fv-entree-fleche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
               </button>
             </div>
@@ -1522,7 +1522,7 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
                 <span class="fv-onglet-num">01</span><span class="fv-onglet-titre">Vos conséquences</span><span class="fv-onglet-info">June · Eddy</span>
               </button>
               <button type="button" role="tab" class="fv-onglet" data-panneau="bilan" aria-selected="false">
-                <span class="fv-onglet-num">02</span><span class="fv-onglet-titre">Le bilan des dés</span><span class="fv-onglet-info"><span class="fv-compte"></span> pistes · 47 dés lancés</span>
+                <span class="fv-onglet-num">02</span><span class="fv-onglet-titre">Le bilan des dés</span><span class="fv-onglet-info"><span class="fv-compte"></span> pistes · 47 dés</span>
               </button>
             </div>
             <div class="fv-panneaux">
@@ -2170,7 +2170,7 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
         <span class="fv-compteur">01 / 10</span>
         <span class="fv-progression-piste"><span class="fv-progression-remplie"></span></span>
       </div>
-      <div><button type="button" class="fv-bouton fv-suiv"><span class="fv-suiv-texte">Partie suivante</span>
+      <div><button type="button" class="fv-bouton fv-suiv"><span class="fv-suiv-texte">Suivant</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
@@ -2252,7 +2252,7 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
       barre.style.width = Math.round((courant + 1) / parties.length * 100) + '%';
       prec.disabled = courant === 0;
       suiv.disabled = courant === parties.length - 1;
-      suivTexte.textContent = courant === parties.length - 1 ? 'Fin du dossier'
+      suivTexte.textContent = courant === parties.length - 1 ? 'Fin'
         : (courant === parties.length - 2 ? 'Le verdict' : 'Partie suivante');
     }
 
